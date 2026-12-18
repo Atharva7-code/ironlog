@@ -1,0 +1,556 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Active Workout — IronLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C6FF3D',
+        'on-primary': '#141F00',
+        'primary-container': '#263500',
+        'on-primary-container': '#D7FF81',
+        'pr-orange': '#FF8A1F',
+        'on-pr-orange': '#1F0D00',
+        'pr-orange-container': '#301400',
+        'on-pr-orange-container': '#FFB783',
+        'surface': '#0D0D0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#ADAAAD',
+        'surface-container-low': '#141417',
+        'surface-container': '#1A1A1E',
+        'surface-container-high': '#242429',
+        'outline': '#313032',
+        'outline-variant': '#242429',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#410002',
+        'on-error-container': '#FFB4AB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '25px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-xl': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'metric-md': ['18px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @keyframes checkBounce {
+      0% { transform: scale(0.85); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .check-bounce { animation: checkBounce 180ms ease-out; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between pb-36" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Safe Area + Live Activity Dynamic Island Rest Timer -->
+    <div class="sticky top-0 z-30 bg-surface/95 border-b border-outline-variant">
+      <div class="px-gutter-lg pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">9:41</span>
+
+        <!-- Live Activity / Dynamic Island Rest Timer -->
+        <div class="flex-1 max-w-[230px] h-8 rounded-full bg-surface-container-low border border-primary/40 px-gutter-sm flex items-center justify-between gap-gutter-xs" aria-label="Dynamic Island rest timer">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            <span id="di-timer" data-design-text-token="mono-md" class="font-mono text-label-md text-primary tabular-nums">01:42</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="adjustRest(30)" class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label hover:bg-outline transition-transform active:scale-95">+30s</button>
+            <button type="button" onclick="skipRest()" class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-label hover:text-on-surface transition-transform active:scale-95">Skip</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs text-on-surface" aria-hidden="true">
+          <span class="material-symbols-outlined text-title-md">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-title-md">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Task Flow Contextual Header -->
+      <header class="px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../today_home_dashboard/code.html" aria-label="Back to Today" class="w-11 h-11 rounded-full bg-surface-container text-on-surface inline-flex items-center justify-center shrink-0 hover:bg-surface-container-high transition-transform active:scale-95">
+            <span class="material-symbols-outlined text-title-lg">expand_more</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Heavy Squat &amp; Bench</h1>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-primary tabular-nums">34:18 · 6/11 sets</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- Unit Switch kg/lb -->
+          <button type="button" id="unit-toggle" onclick="toggleUnit()" class="min-h-[36px] px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md tabular-nums transition-transform active:scale-95">
+            kg
+          </button>
+          <!-- Plate Calculator Button -->
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="openSheet(&#39;plate-sheet&#39;)" aria-label="Open plate calculator" class="w-11 h-11 rounded-full bg-surface-container-high text-on-surface inline-flex items-center justify-center transition-transform duration-state-change ease-state-change active:scale-95 hover:bg-outline">
+            <span class="material-symbols-outlined text-title-lg">calculate</span>
+          </button>
+          <!-- Finish Button -->
+          <!-- COMPONENT: button-primary -->
+          <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="../today_home_dashboard/code.html" class="min-h-[44px] px-4 py-2 rounded-md bg-primary text-on-primary font-label inline-flex items-center justify-center transition-transform duration-state-change ease-state-change active:scale-95 hover:brightness-95">
+            <span data-design-text-token="label-lg" class="text-label-lg">Finish</span>
+          </a>
+        </div>
+      </header>
+    </div>
+
+    <!-- Main Workout Exercises -->
+    <main class="px-gutter-lg pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Exercise 1: Powerlifting (Low Bar Back Squat) -->
+      <section aria-label="Low Bar Back Squat" class="bg-surface-container rounded-lg p-gutter-lg border border-outline-variant flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Low Bar Back Squat</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Powerlifting · Target 4×3 @ RPE 8.5</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" onclick="openSheet(&#39;warmup-sheet&#39;)" class="min-h-[36px] px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-transform active:scale-95">
+              Warm-ups
+            </button>
+            <button type="button" aria-label="Toggle superset" class="min-h-[36px] px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant hover:text-primary font-label text-label-sm transition-transform active:scale-95">
+              SS
+            </button>
+          </div>
+        </header>
+
+        <!-- Notes Field -->
+        <input type="text" value="Belt + sleeves, 3s pause on last rep" aria-label="Exercise notes" class="w-full bg-surface-container-low border border-outline-variant rounded-sm px-3 py-2 text-body-md text-on-surface-variant focus:border-primary focus:ring-0">
+
+        <!-- Set Table Header -->
+        <div class="grid grid-cols-12 gap-gutter-xs items-center px-1 text-label-sm font-label text-on-surface-variant">
+          <span class="col-span-1 text-center">Set</span>
+          <span class="col-span-3 text-center">Previous</span>
+          <span class="col-span-3 text-center unit-label">kg</span>
+          <span class="col-span-2 text-center">Reps</span>
+          <span class="col-span-1 text-center">RPE</span>
+          <span class="col-span-2 text-center">Done</span>
+        </div>
+
+        <!-- Set Rows -->
+        <div class="flex flex-col gap-gutter-sm" id="squat-sets">
+          <!-- Set 1 (Completed) -->
+          <div class="set-row grid grid-cols-12 gap-gutter-xs items-center bg-primary-container/40 border border-primary/30 rounded-DEFAULT p-1.5">
+            <span data-design-text-token="label-md" class="col-span-1 text-center font-label text-label-md text-primary tabular-nums">1</span>
+            <span data-design-text-token="label-md" class="col-span-3 text-center font-label text-label-md text-on-surface-variant tabular-nums">160×3</span>
+            <button type="button" onclick="openKeypad(this, &#39;Weight&#39;)" class="col-span-3 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface font-metric text-metric-md tabular-nums flex items-center justify-center transition-transform active:scale-95">165</button>
+            <button type="button" onclick="openKeypad(this, &#39;Reps&#39;)" class="col-span-2 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface font-metric text-metric-md tabular-nums flex items-center justify-center transition-transform active:scale-95">3</button>
+            <button type="button" onclick="openKeypad(this, &#39;RPE&#39;)" class="col-span-1 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-md tabular-nums flex items-center justify-center transition-transform active:scale-95">8</button>
+            <div class="col-span-2 flex justify-center">
+              <button type="button" onclick="toggleSetDone(this)" aria-label="Mark set 1 complete" aria-pressed="true" class="w-11 h-11 rounded-DEFAULT bg-primary text-on-primary flex items-center justify-center transition-transform active:scale-90">
+                <span class="material-symbols-outlined text-title-lg">check</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Set 2 (Completed + PR) -->
+          <div class="set-row grid grid-cols-12 gap-gutter-xs items-center bg-primary-container/40 border border-primary/30 rounded-DEFAULT p-1.5">
+            <div class="col-span-1 flex flex-col items-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-pr-orange tabular-nums">2</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-pr-orange">PR</span>
+            </div>
+            <span data-design-text-token="label-md" class="col-span-3 text-center font-label text-label-md text-on-surface-variant tabular-nums">165×3</span>
+            <button type="button" onclick="openKeypad(this, &#39;Weight&#39;)" class="col-span-3 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface font-metric text-metric-md tabular-nums flex items-center justify-center transition-transform active:scale-95">170</button>
+            <button type="button" onclick="openKeypad(this, &#39;Reps&#39;)" class="col-span-2 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface font-metric text-metric-md tabular-nums flex items-center justify-center transition-transform active:scale-95">3</button>
+            <button type="button" onclick="openKeypad(this, &#39;RPE&#39;)" class="col-span-1 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-md tabular-nums flex items-center justify-center transition-transform active:scale-95">8.5</button>
+            <div class="col-span-2 flex justify-center">
+              <button type="button" onclick="toggleSetDone(this)" aria-label="Mark set 2 complete" aria-pressed="true" class="w-11 h-11 rounded-DEFAULT bg-primary text-on-primary flex items-center justify-center transition-transform active:scale-90">
+                <span class="material-symbols-outlined text-title-lg">check</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Set 3 (Active / Pending) -->
+          <div class="set-row grid grid-cols-12 gap-gutter-xs items-center bg-surface-container-low border border-outline-variant rounded-DEFAULT p-1.5">
+            <span data-design-text-token="label-md" class="col-span-1 text-center font-label text-label-md text-on-surface-variant tabular-nums">3</span>
+            <span data-design-text-token="label-md" class="col-span-3 text-center font-label text-label-md text-on-surface-variant tabular-nums">165×3</span>
+            <button type="button" onclick="openKeypad(this, &#39;Weight&#39;)" class="col-span-3 min-h-[44px] rounded-sm bg-surface-container-high border border-primary/50 text-on-surface font-metric text-metric-md tabular-nums flex items-center justify-center transition-transform active:scale-95">170</button>
+            <button type="button" onclick="openKeypad(this, &#39;Reps&#39;)" class="col-span-2 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface font-metric text-metric-md tabular-nums flex items-center justify-center transition-transform active:scale-95">3</button>
+            <button type="button" onclick="openKeypad(this, &#39;RPE&#39;)" class="col-span-1 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-md tabular-nums flex items-center justify-center transition-transform active:scale-95">9</button>
+            <div class="col-span-2 flex justify-center">
+              <button type="button" onclick="toggleSetDone(this)" aria-label="Mark set 3 complete" aria-pressed="false" class="w-11 h-11 rounded-DEFAULT bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-transform active:scale-90 hover:text-on-surface">
+                <span class="material-symbols-outlined text-title-lg">check</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Swipe left to delete · right to duplicate</span>
+          <button type="button" onclick="addSquatSet()" class="min-h-[44px] px-4 py-2 rounded-DEFAULT bg-surface-container-high text-on-surface font-label text-label-md hover:bg-outline transition-transform active:scale-95">
+            + Add Set
+          </button>
+        </div>
+      </section>
+
+      <!-- Exercise 2: Streetlifting Mode (Weighted Pull-Up) -->
+      <section aria-label="Weighted Pull-Up" class="bg-surface-container rounded-lg p-gutter-lg border border-outline-variant flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Weighted Pull-Up</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-primary">Streetlifting</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Bodyweight 82.4 kg + Added Load</span>
+          </div>
+          <button type="button" id="assisted-toggle" onclick="this.classList.toggle(&#39;bg-primary&#39;); this.classList.toggle(&#39;text-on-primary&#39;);" class="min-h-[36px] px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm transition-colors">
+            Assisted
+          </button>
+        </header>
+
+        <div class="grid grid-cols-12 gap-gutter-xs items-center px-1 text-label-sm font-label text-on-surface-variant">
+          <span class="col-span-1 text-center">Set</span>
+          <span class="col-span-3 text-center">Previous</span>
+          <span class="col-span-3 text-center">BW + kg</span>
+          <span class="col-span-2 text-center">Reps</span>
+          <span class="col-span-1 text-center">RPE</span>
+          <span class="col-span-2 text-center">Done</span>
+        </div>
+
+        <div class="set-row grid grid-cols-12 gap-gutter-xs items-center bg-surface-container-low border border-outline-variant rounded-DEFAULT p-1.5">
+          <span data-design-text-token="label-md" class="col-span-1 text-center font-label text-label-md text-on-surface-variant tabular-nums">1</span>
+          <span data-design-text-token="label-sm" class="col-span-3 text-center font-label text-label-sm text-on-surface-variant tabular-nums">82+22.5×6</span>
+          <button type="button" onclick="openKeypad(this, &#39;Added Weight&#39;)" class="col-span-3 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface font-metric text-metric-md tabular-nums flex items-center justify-center transition-transform active:scale-95">+25</button>
+          <button type="button" onclick="openKeypad(this, &#39;Reps&#39;)" class="col-span-2 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface font-metric text-metric-md tabular-nums flex items-center justify-center transition-transform active:scale-95">6</button>
+          <button type="button" onclick="openKeypad(this, &#39;RPE&#39;)" class="col-span-1 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-md tabular-nums flex items-center justify-center transition-transform active:scale-95">8</button>
+          <div class="col-span-2 flex justify-center">
+            <button type="button" onclick="toggleSetDone(this)" aria-label="Mark weighted pull-up set 1 complete" aria-pressed="false" class="w-11 h-11 rounded-DEFAULT bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-transform active:scale-90 hover:text-on-surface">
+              <span class="material-symbols-outlined text-title-lg">check</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    <!-- Design System Reference -->
+    <section class="bg-surface-container-low rounded-lg p-gutter-xl border border-outline-variant flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Design System</h3>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Read-only</span>
+      </header>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Colors, typography, layout, components, and voice for IronLog — dark-mode-first iOS strength training aesthetic.</p>
+      <a href="../ironlog_design_system.md" class="min-h-[44px] px-4 py-2 rounded-DEFAULT bg-surface-container-high text-on-surface font-label text-label-md hover:bg-outline transition-transform active:scale-95">
+        Open design system
+      </a>
+    </section>
+
+    </main>
+
+    <!-- Floating In-App Rest Timer Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto px-gutter-lg pb-gutter-lg pt-gutter-sm bg-surface/95 border-t border-outline-variant">
+      <div class="bg-surface-container rounded-lg p-gutter-md border border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-primary">timer</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Rest Timer</span>
+              <span id="bar-timer" data-design-text-token="metric-md" class="font-mono text-metric-md text-on-surface tabular-nums">01:42</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" onclick="adjustRest(-15)" class="min-h-[44px] px-3 rounded-DEFAULT bg-surface-container-high text-on-surface font-label text-label-md transition-transform active:scale-95">-15s</button>
+            <button type="button" onclick="adjustRest(30)" class="min-h-[44px] px-3 rounded-DEFAULT bg-surface-container-high text-on-surface font-label text-label-md transition-transform active:scale-95">+30s</button>
+            <button type="button" onclick="skipRest()" class="min-h-[44px] px-4 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md transition-transform active:scale-95">Skip</button>
+          </div>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+          <div id="rest-progress" class="h-full bg-primary rounded-full" style="width: 68%;"></div>
+        </div>
+      </div>
+      <!-- Home Indicator -->
+      <div class="mt-2 flex justify-center" aria-hidden="true">
+        <div class="w-32 h-1 rounded-full bg-on-surface/30"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet Backdrop -->
+    <div id="sheet-backdrop" hidden onclick="closeSheets()" class="fixed inset-0 z-50 bg-surface/80"></div>
+
+    <!-- Custom Numeric Keypad Bottom Sheet -->
+    <section id="keypad-sheet" hidden aria-label="Numeric keypad" class="fixed bottom-0 left-0 right-0 z-50 max-w-md mx-auto bg-surface-container rounded-t-xl border-t border-outline p-gutter-lg pb-8 flex flex-col gap-gutter-md">
+      <div class="flex justify-center" aria-hidden="true">
+        <div class="w-10 h-1 rounded-full bg-outline"></div>
+      </div>
+      <div class="flex items-center justify-between">
+        <span id="keypad-label" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Weight (kg)</span>
+        <button type="button" onclick="closeSheets()" class="min-h-[44px] px-4 rounded-full bg-primary text-on-primary font-label text-label-md">Done</button>
+      </div>
+      <div class="flex items-center justify-between gap-gutter-md bg-surface-container-low rounded-md p-gutter-md border border-outline-variant">
+        <button type="button" onclick="stepKeypad(-2.5)" class="min-h-[44px] px-4 rounded-DEFAULT bg-surface-container-high text-on-surface font-label text-label-lg tabular-nums active:scale-95">-2.5</button>
+        <span id="keypad-value" data-design-text-token="metric-xl-mobile" class="font-metric text-metric-xl-mobile text-primary tabular-nums">170</span>
+        <button type="button" onclick="stepKeypad(2.5)" class="min-h-[44px] px-4 rounded-DEFAULT bg-surface-container-high text-on-surface font-label text-label-lg tabular-nums active:scale-95">+2.5</button>
+      </div>
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" onclick="appendDigit(&#39;1&#39;)" class="min-h-[48px] rounded-DEFAULT bg-surface-container-high text-on-surface font-metric text-metric-md active:scale-95">1</button>
+        <button type="button" onclick="appendDigit(&#39;2&#39;)" class="min-h-[48px] rounded-DEFAULT bg-surface-container-high text-on-surface font-metric text-metric-md active:scale-95">2</button>
+        <button type="button" onclick="appendDigit(&#39;3&#39;)" class="min-h-[48px] rounded-DEFAULT bg-surface-container-high text-on-surface font-metric text-metric-md active:scale-95">3</button>
+        <button type="button" onclick="appendDigit(&#39;4&#39;)" class="min-h-[48px] rounded-DEFAULT bg-surface-container-high text-on-surface font-metric text-metric-md active:scale-95">4</button>
+        <button type="button" onclick="appendDigit(&#39;5&#39;)" class="min-h-[48px] rounded-DEFAULT bg-surface-container-high text-on-surface font-metric text-metric-md active:scale-95">5</button>
+        <button type="button" onclick="appendDigit(&#39;6&#39;)" class="min-h-[48px] rounded-DEFAULT bg-surface-container-high text-on-surface font-metric text-metric-md active:scale-95">6</button>
+        <button type="button" onclick="appendDigit(&#39;7&#39;)" class="min-h-[48px] rounded-DEFAULT bg-surface-container-high text-on-surface font-metric text-metric-md active:scale-95">7</button>
+        <button type="button" onclick="appendDigit(&#39;8&#39;)" class="min-h-[48px] rounded-DEFAULT bg-surface-container-high text-on-surface font-metric text-metric-md active:scale-95">8</button>
+        <button type="button" onclick="appendDigit(&#39;9&#39;)" class="min-h-[48px] rounded-DEFAULT bg-surface-container-high text-on-surface font-metric text-metric-md active:scale-95">9</button>
+        <button type="button" onclick="appendDigit(&#39;.&#39;)" class="min-h-[48px] rounded-DEFAULT bg-surface-container-high text-on-surface font-metric text-metric-md active:scale-95">.</button>
+        <button type="button" onclick="appendDigit(&#39;0&#39;)" class="min-h-[48px] rounded-DEFAULT bg-surface-container-high text-on-surface font-metric text-metric-md active:scale-95">0</button>
+        <button type="button" onclick="backspaceDigit()" aria-label="Backspace" class="min-h-[48px] rounded-DEFAULT bg-surface-container-high text-on-surface flex items-center justify-center active:scale-95">
+          <span class="material-symbols-outlined text-title-lg">backspace</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Plate Calculator Bottom Sheet -->
+    <section id="plate-sheet" hidden aria-label="Plate calculator" class="fixed bottom-0 left-0 right-0 z-50 max-w-md mx-auto bg-surface-container rounded-t-xl border-t border-outline p-gutter-lg pb-8 flex flex-col gap-gutter-md">
+      <div class="flex justify-center" aria-hidden="true">
+        <div class="w-10 h-1 rounded-full bg-outline"></div>
+      </div>
+      <div class="flex items-center justify-between">
+        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Plate Calculator · 170 kg</h3>
+        <button type="button" onclick="closeSheets()" class="min-h-[44px] px-4 rounded-full bg-surface-container-high text-on-surface font-label text-label-md">Close</button>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">20 kg Olympic barbell + 75 kg per side:</p>
+      <!-- Barbell Graphic -->
+      <div class="bg-surface-container-low rounded-md p-gutter-lg border border-outline-variant flex items-center justify-center gap-1.5">
+        <div class="w-16 h-3 bg-on-surface-variant rounded-l-sm"></div>
+        <div class="w-5 h-24 rounded-sm bg-error flex items-center justify-center text-label-sm font-mono text-on-surface">25</div>
+        <div class="w-5 h-24 rounded-sm bg-error flex items-center justify-center text-label-sm font-mono text-on-surface">25</div>
+        <div class="w-4 h-20 rounded-sm bg-primary text-on-primary flex items-center justify-center text-label-sm font-mono">20</div>
+        <div class="w-3 h-14 rounded-sm bg-pr-orange text-on-pr-orange flex items-center justify-center text-label-sm font-mono">5</div>
+        <div class="w-4 h-8 bg-outline rounded-r-sm"></div>
+      </div>
+      <div class="flex items-center justify-center gap-gutter-sm flex-wrap">
+        <span class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-mono text-label-md tabular-nums">2 × 25 kg</span>
+        <span class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-mono text-label-md tabular-nums">1 × 20 kg</span>
+        <span class="px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-mono text-label-md tabular-nums">1 × 5 kg</span>
+      </div>
+    </section>
+
+    <!-- Warm-up Generator Bottom Sheet -->
+    <section id="warmup-sheet" hidden aria-label="Warm-up generator" class="fixed bottom-0 left-0 right-0 z-50 max-w-md mx-auto bg-surface-container rounded-t-xl border-t border-outline p-gutter-lg pb-8 flex flex-col gap-gutter-md">
+      <div class="flex justify-center" aria-hidden="true">
+        <div class="w-10 h-1 rounded-full bg-outline"></div>
+      </div>
+      <div class="flex items-center justify-between">
+        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Warm-Up Sets · 170 kg</h3>
+        <button type="button" onclick="closeSheets()" class="min-h-[44px] px-4 rounded-full bg-surface-container-high text-on-surface font-label text-label-md">Close</button>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between bg-surface-container-low rounded-DEFAULT px-4 py-3 border border-outline-variant tabular-nums">
+          <span class="font-label text-label-md text-on-surface-variant">Bar × 10</span>
+          <span class="font-metric text-metric-md text-on-surface">20 kg</span>
+        </div>
+        <div class="flex items-center justify-between bg-surface-container-low rounded-DEFAULT px-4 py-3 border border-outline-variant tabular-nums">
+          <span class="font-label text-label-md text-on-surface-variant">50% × 5</span>
+          <span class="font-metric text-metric-md text-on-surface">85 kg</span>
+        </div>
+        <div class="flex items-center justify-between bg-surface-container-low rounded-DEFAULT px-4 py-3 border border-outline-variant tabular-nums">
+          <span class="font-label text-label-md text-on-surface-variant">70% × 3</span>
+          <span class="font-metric text-metric-md text-on-surface">120 kg</span>
+        </div>
+        <div class="flex items-center justify-between bg-surface-container-low rounded-DEFAULT px-4 py-3 border border-outline-variant tabular-nums">
+          <span class="font-label text-label-md text-on-surface-variant">85% × 1</span>
+          <span class="font-metric text-metric-md text-on-surface">145 kg</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    let restSeconds = 102;
+    let activeTargetBtn = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return m + ':' + s;
+    }
+
+    function updateTimers() {
+      const txt = formatTime(restSeconds);
+      document.getElementById('di-timer').textContent = txt;
+      document.getElementById('bar-timer').textContent = txt;
+      const pct = Math.min(100, Math.max(0, Math.round((restSeconds / 150) * 100)));
+      document.getElementById('rest-progress').style.width = pct + '%';
+    }
+
+    function adjustRest(delta) {
+      restSeconds = Math.max(0, restSeconds + delta);
+      updateTimers();
+    }
+
+    function skipRest() {
+      restSeconds = 0;
+      updateTimers();
+    }
+
+    function toggleSetDone(btn) {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      const row = btn.closest('.set-row');
+      btn.setAttribute('aria-pressed', String(!pressed));
+      btn.classList.remove('check-bounce');
+      void btn.offsetWidth;
+      btn.classList.add('check-bounce');
+      if (!pressed) {
+        btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+        btn.classList.add('bg-primary', 'text-on-primary');
+        row.classList.remove('bg-surface-container-low', 'border-outline-variant');
+        row.classList.add('bg-primary-container/40', 'border-primary/30');
+        restSeconds = 120;
+        updateTimers();
+      } else {
+        btn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+        btn.classList.remove('bg-primary', 'text-on-primary');
+        row.classList.add('bg-surface-container-low', 'border-outline-variant');
+        row.classList.remove('bg-primary-container/40', 'border-primary/30');
+      }
+    }
+
+    function toggleUnit() {
+      const btn = document.getElementById('unit-toggle');
+      const isKg = btn.textContent.trim() === 'kg';
+      btn.textContent = isKg ? 'lb' : 'kg';
+      document.querySelectorAll('.unit-label').forEach(el => el.textContent = isKg ? 'lb' : 'kg');
+    }
+
+    function openSheet(id) {
+      closeSheets();
+      document.getElementById('sheet-backdrop').hidden = false;
+      document.getElementById(id).hidden = false;
+    }
+
+    function closeSheets() {
+      document.getElementById('sheet-backdrop').hidden = true;
+      ['keypad-sheet', 'plate-sheet', 'warmup-sheet'].forEach(id => {
+        document.getElementById(id).hidden = true;
+      });
+    }
+
+    function openKeypad(btn, label) {
+      activeTargetBtn = btn;
+      document.getElementById('keypad-label').textContent = label;
+      document.getElementById('keypad-value').textContent = btn.textContent.trim();
+      openSheet('keypad-sheet');
+    }
+
+    function stepKeypad(delta) {
+      const valEl = document.getElementById('keypad-value');
+      const num = parseFloat(valEl.textContent.replace('+', '')) || 0;
+      const next = Math.max(0, num + delta);
+      valEl.textContent = String(next);
+      if (activeTargetBtn) activeTargetBtn.textContent = String(next);
+    }
+
+    function appendDigit(d) {
+      const valEl = document.getElementById('keypad-value');
+      valEl.textContent = valEl.textContent === '0' && d !== '.' ? d : valEl.textContent + d;
+      if (activeTargetBtn) activeTargetBtn.textContent = valEl.textContent;
+    }
+
+    function backspaceDigit() {
+      const valEl = document.getElementById('keypad-value');
+      valEl.textContent = valEl.textContent.length > 1 ? valEl.textContent.slice(0, -1) : '0';
+      if (activeTargetBtn) activeTargetBtn.textContent = valEl.textContent;
+    }
+
+    function addSquatSet() {
+      const list = document.getElementById('squat-sets');
+      const count = list.querySelectorAll('.set-row').length + 1;
+      const div = document.createElement('div');
+      div.className = 'set-row grid grid-cols-12 gap-gutter-xs items-center bg-surface-container-low border border-outline-variant rounded-DEFAULT p-1.5';
+      div.innerHTML = '<span class="col-span-1 text-center font-label text-label-md text-on-surface-variant tabular-nums">' + count + '</span>' +
+        '<span class="col-span-3 text-center font-label text-label-md text-on-surface-variant tabular-nums">165×3</span>' +
+        '<button type="button" onclick="openKeypad(this, \'Weight\')" class="col-span-3 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface font-metric text-metric-md tabular-nums flex items-center justify-center">170</button>' +
+        '<button type="button" onclick="openKeypad(this, \'Reps\')" class="col-span-2 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface font-metric text-metric-md tabular-nums flex items-center justify-center">3</button>' +
+        '<button type="button" onclick="openKeypad(this, \'RPE\')" class="col-span-1 min-h-[44px] rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-md tabular-nums flex items-center justify-center">9</button>' +
+        '<div class="col-span-2 flex justify-center"><button type="button" onclick="toggleSetDone(this)" aria-pressed="false" class="w-11 h-11 rounded-DEFAULT bg-surface-container-high text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-title-lg">check</span></button></div>';
+      list.appendChild(div);
+    }
+  </script>
+
+
+</body></html>

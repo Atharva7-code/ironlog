@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>History — IronLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C6FF3D',
+        'on-primary': '#141F00',
+        'primary-container': '#263500',
+        'on-primary-container': '#D7FF81',
+        'pr-orange': '#FF8A1F',
+        'on-pr-orange': '#1F0D00',
+        'pr-orange-container': '#301400',
+        'on-pr-orange-container': '#FFB783',
+        'surface': '#0D0D0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#ADAAAD',
+        'surface-container-low': '#141417',
+        'surface-container': '#1A1A1E',
+        'surface-container-high': '#242429',
+        'outline': '#313032',
+        'outline-variant': '#242429',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#410002',
+        'on-error-container': '#FFB4AB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '25px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-xl': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'metric-md': ['18px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- iOS Status Bar & Dynamic Island Safe Area -->
+    <div class="sticky top-0 z-30 bg-surface/95 border-b border-outline-variant/40">
+      <div class="px-gutter-xl pt-gutter-md pb-gutter-sm flex items-center justify-between">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">9:41</span>
+        <!-- Dynamic Island -->
+        <div class="w-28 h-7 rounded-full bg-surface-container-low border border-outline flex items-center justify-center gap-gutter-xs px-gutter-sm" aria-hidden="true">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">IRONLOG</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs text-on-surface" aria-hidden="true">
+          <span class="material-symbols-outlined text-title-md">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-title-md">wifi</span>
+          <span class="material-symbols-outlined text-title-md">battery_full</span>
+        </div>
+      </div>
+
+      <header class="px-gutter-lg pt-gutter-xs pb-gutter-md flex items-center justify-between gap-gutter-md">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tracking-tight">History</h1>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="min-h-[36px] px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline-variant flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">14d streak</span>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-xl">
+
+      <!-- Workout History Section -->
+      <section aria-label="Workout history" class="flex flex-col gap-gutter-md">
+
+        <!-- Empty State -->
+        <div id="empty-history" class="flex-1 flex flex-col items-center justify-center py-24 text-on-surface-variant">
+          <span class="material-symbols-outlined text-4xl mb-4">history</span>
+          <h2 class="font-headline text-headline-md text-on-surface-text-balance">No workouts logged yet</h2>
+          <p class="font-body text-body-md text-on-surface-variant max-w-2/3 text-center">Start your first workout in the Active Workout screen to log your training history.</p>
+        </div>
+
+        <!-- History List -->
+        <div id="history-list" class="flex flex-col gap-gutter-md hidden">
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- Header -->
+            <div class="px-1 text-label-sm font-label text-on-surface-variant">
+              <span class="col-span-1 text-center">Date</span>
+              <span class="col-span-2 text-center">Workout</span>
+              <span class="col-span-1 text-center">Volume</span>
+              <span class="col-span-1 text-center">1RMs</span>
+            </div>
+
+            <!-- History rows will be injected here -->
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Design System Reference -->
+    <section class="bg-surface-container-low rounded-lg p-gutter-xl border border-outline-variant flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Design System</h3>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Read-only</span>
+      </header>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Colors, typography, layout, components, and voice for IronLog — dark-mode-first iOS strength training aesthetic.</p>
+      <a href="../ironlog_design_system.md" class="min-h-[44px] px-4 py-2 rounded-DEFAULT bg-surface-container-high text-on-surface font-label text-label-md hover:bg-outline transition-transform active:scale-95">
+        Open design system
+      </a>
+    </section>
+
+    <!-- Native iOS 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto">
+      <!-- COMPONENT: tabs-with-icon -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full bg-surface-container-low/95 border-t border-outline-variant px-2 pt-2 pb-4">
+        <div role="tablist" aria-label="Primary navigation" class="grid grid-cols-5 items-center">
+          <a role="tab" id="tab-home" aria-selected="false" tabindex="-1" href="today_home_dashboard/code.html" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+          <a role="tab" id="tab-workout" aria-selected="false" tabindex="-1" href="active_workout/code.html" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Workout</span>
+          </a>
+          <a role="tab" id="tab-library" aria-selected="false" tabindex="-1" href="exercise_library/code.html" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Library</span>
+          </a>
+          <button role="tab" id="tab-history" aria-selected="true" tabindex="0" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">history</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">History</span>
+          </button>
+          <a role="tab" id="tab-profile" aria-selected="false" tabindex="-1" href="profile/code.html" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+          </a>
+        </div>
+        <!-- Home Indicator -->
+        <div class="mt-2 flex justify-center" aria-hidden="true">
+          <div class="w-32 h-1 rounded-full bg-on-surface/30"></div>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    // Initialize IronLogStore from data.js
+    import IronLogStore from '../data.js';
+
+    // Render workout history
+    function renderHistory() {
+      const historyList = document.getElementById('history-list');
+      const emptyHistory = document.getElementById('empty-history');
+
+      const workoutHistory = IronLogStore.workoutHistory;
+
+      if (workoutHistory.length === 0) {
+        historyList.classList.add('hidden');
+        emptyHistory.classList.remove('hidden');
+        return;
+      }
+
+      emptyHistory.classList.add('hidden');
+      historyList.classList.remove('hidden');
+
+      // Generate table rows
+      const rows = workoutHistory.map((workout, index) => {
+        const date = workout.date ? new Date(workout.date).toLocaleDateString() : 'N/A';
+        const name = workout.name || 'Unknown workout';
+        const volume = workout.volume ? workout.volume.toLocaleString() : '0';
+        const oneRMs = IronLogStore.progressData["1RMs"];
+        const total1RM = (oneRMs.squat + oneRMs.bench + oneRMs.deadlift).toFixed(1);
+
+        return `
+          <div class="px-1 bg-surface-container rounded-lg p-gutter-md border border-outline-variant flex flex-col gap-gutter-sm hover:bg-surface-container-high transition-transform active:scale-95">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex flex-col gap-xs text-label-sm font-label text-on-surface-variant">
+                <span class="col-span-1 text-center">${date}</span>
+                <span class="col-span-2 text-center">${name}</span>
+                <span class="col-span-1 text-center tabular-nums">${volume} kg</span>
+                <span class="col-span-1 text-center tabular-nums">${total1RM} kg total</span>
+              </div>
+              <span class="material-symbols-outlined text-title-lg">chevron_right</span>
+            </div>
+          </div>
+        `;
+      }).reverse(); // Show newest first
+
+      historyList.innerHTML = `
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="px-1 text-label-sm font-label text-on-surface-variant">
+            <span class="col-span-1 text-center">Date</span>
+            <span class="col-span-2 text-center">Workout</span>
+            <span class="col-span-1 text-center">Volume</span>
+            <span class="col-span-1 text-center">1RMs</span>
+          </div>
+          ${rows.join('')}
+        </div>
+      `;
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHistory();
+    });
+  </script>
+</body></html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Progress — IronLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script type="module">
+    // Access the global store populated by data.js
+    const store = window.IronLogStore;
+
+    // Populate 1RMs
+    document.getElementById('squat-1rm').textContent = store.progressData["1RMs"].squat;
+    document.getElementById('bench-1rm').textContent = store.progressData["1RMs"].bench;
+    document.getElementById('deadlift-1rm').textContent = store.progressData["1RMs"].deadlift;
+    document.getElementById('current-total').textContent = (store.progressData["1RMs"].squat + store.progressData["1RMs"].bench + store.progressData["1RMs"].deadlift).toFixed(1) + ' kg';
+
+    // Populate Workout History
+    const list = document.getElementById('workout-history-list');
+    list.innerHTML = ''; // Clear placeholders
+    store.workoutHistory.forEach(workout => {
+      const div = document.createElement('div');
+      div.className = 'bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md';
+      div.innerHTML = `
+        <div class="flex flex-col gap-1">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${workout.name}</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">${workout.date} · Total Volume: ${workout.volume.toLocaleString()} kg</p>
+        </div>
+        <span class="material-symbols-outlined text-title-lg text-primary">check_circle</span>
+      `;
+      list.appendChild(div);
+    });
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- iOS Status Bar -->
+    <div class="sticky top-0 z-30 bg-surface/95 border-b border-outline-variant/40">
+      <div class="px-gutter-xl pt-gutter-md pb-gutter-sm flex items-center justify-between">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">9:41</span>
+        <div class="w-28 h-7 rounded-full bg-surface-container-low border border-outline flex items-center justify-center gap-gutter-xs px-gutter-sm" aria-hidden="true">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">IRONLOG</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs text-on-surface" aria-hidden="true">
+          <span class="material-symbols-outlined text-title-md">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-title-md">wifi</span>
+          <span class="material-symbols-outlined text-title-md">battery_full</span>
+        </div>
+      </div>
+
+      <header class="px-gutter-lg pt-gutter-xs pb-gutter-md flex items-center justify-between gap-gutter-md">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tracking-tight">Progress</h1>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="min-h-[36px] px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline-variant flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">+12% this mo</span>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-xl">
+
+      <!-- 1RM Summary Cards -->
+      <section aria-label="Estimated 1RM progress" class="flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-3 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container rounded-lg p-gutter-lg border border-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Squat</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">kg</span>
+            </header>
+            <div class="flex items-baseline gap-gutter-xs">
+              <span id="squat-1rm" data-design-text-token="metric-xl" class="font-metric text-metric-xl text-on-surface tabular-nums">0</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">+2.5 vs last wk</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container rounded-lg p-gutter-lg border border-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Bench</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">kg</span>
+            </header>
+            <div class="flex items-baseline gap-gutter-xs">
+              <span id="bench-1rm" data-design-text-token="metric-xl" class="font-metric text-metric-xl text-on-surface tabular-nums">0</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">+2.5 vs last wk</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container rounded-lg p-gutter-lg border border-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Deadlift</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">kg</span>
+            </header>
+            <div class="flex items-baseline gap-gutter-xs">
+              <span id="deadlift-1rm" data-design-text-token="metric-xl" class="font-metric text-metric-xl text-on-surface tabular-nums">0</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">+5.0 vs last wk</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Strength Trend Chart -->
+      <section aria-label="Strength trend" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Strength Trend</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Last 12 weeks</span>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container rounded-lg p-gutter-lg border border-outline-variant flex flex-col gap-gutter-md">
+          <svg viewBox="0 0 343 140" class="w-full h-40" aria-label="Strength trend line chart" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="primaryGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C6FF3D" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#C6FF3D" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#primaryGradient)" d="M20,120 L60,100 L100,75 L140,90 L180,60 L220,40 L260,25 L300,15 L343,10 V120 H20 Z"></path>
+            <polyline fill="none" stroke="#C6FF3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="20,120 60,100 100,75 140,90 180,60 220,40 260,25 300,15 343,10"></polyline>
+            <circle cx="343" cy="10" r="5" fill="#FF8A1F"></circle>
+          </svg>
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <span id="current-total" data-design-text-token="metric-md" class="font-metric text-metric-md text-on-surface tabular-nums">0 kg</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Current total</span>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <span data-design-text-token="metric-md" class="font-metric text-metric-md text-on-surface tabular-nums">+12%</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">vs 12 wks ago</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Weekly Volume -->
+      <section aria-label="Weekly volume" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Weekly Volume</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">kg lifted per week</span>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container rounded-lg p-gutter-lg border border-outline-variant flex flex-col gap-gutter-md">
+          <svg viewBox="0 0 343 120" class="w-full h-32" aria-label="Weekly volume bar chart" preserveAspectRatio="none">
+            <rect x="20" y="90" width="28" height="12" fill="#242429" rx="2"></rect>
+            <rect x="60" y="80" width="28" height="22" fill="#242429" rx="2"></rect>
+            <rect x="100" y="70" width="28" height="32" fill="#242429" rx="2"></rect>
+            <rect x="140" y="60" width="28" height="42" fill="#242429" rx="2"></rect>
+            <rect x="180" y="75" width="28" height="27" fill="#242429" rx="2"></rect>
+            <rect x="220" y="55" width="28" height="47" fill="#C6FF3D" rx="2"></rect>
+            <rect x="260" y="45" width="28" height="57" fill="#C6FF3D" rx="2"></rect>
+            <rect x="300" y="35" width="28" height="67" fill="#C6FF3D" rx="2"></rect>
+          </svg>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">18,450</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">This week</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">16,400</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Last week</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Recent PRs -->
+      <section aria-label="Recent personal records" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Recent PRs</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-pr-orange">All time</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md transition-transform duration-state-change ease-state-change active:scale-[0.98] hover:bg-surface-container-high cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-pr-orange-container text-pr-orange flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Low Bar Back Squat</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">192.5 kg · Est 1RM PR</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0">chevron_right</span>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md transition-transform duration-state-change ease-state-change active:scale-[0.98] hover:bg-surface-container-high cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-pr-orange-container text-pr-orange flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Weighted Dip</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">+52.5 kg · Streetlifting PR</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0">chevron_right</span>
+          </div>
+
+          <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md transition-transform duration-state-change ease-state-change active:scale-[0.98] hover:bg-surface-container-high cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-DEFAULT bg-pr-orange-container text-pr-orange flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sumo Deadlift</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">235.0 kg · Est 1RM PR</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0">chevron_right</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+      <!-- Past Workout History -->
+      <section aria-label="Past workouts" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Past Workouts</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Stored</span>
+        </div>
+
+        <div id="workout-history-list" class="flex flex-col gap-gutter-sm">
+          <div class="bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Heavy Squat &amp; Bench</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">2026-12-17 · Total Volume: 18,450 kg</p>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-primary">check_circle</span>
+          </div>
+        </div>
+      </section>
+
+    <!-- Design System Reference -->
+    <section class="bg-surface-container-low rounded-lg p-gutter-xl border border-outline-variant flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Design System</h3>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Read-only</span>
+      </header>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Colors, typography, layout, components, and voice for IronLog — dark-mode-first iOS strength training aesthetic.</p>
+      <a href="../ironlog_design_system.md" class="min-h-[44px] px-4 py-2 rounded-DEFAULT bg-surface-container-high text-on-surface font-label text-label-md hover:bg-outline transition-transform active:scale-95">
+        Open design system
+      </a>
+    </section>
+
+  </div>
+
+  <!-- Native iOS 5-Tab Bottom Navigation Bar -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto">
+    <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full bg-surface-container-low/95 border-t border-outline-variant px-2 pt-2 pb-4">
+      <div role="tablist" aria-label="Primary navigation" class="grid grid-cols-5 items-center">
+        <a role="tab" id="tab-home" aria-selected="false" tabindex="-1" href="../today_home_dashboard/code.html" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a role="tab" id="tab-workout" aria-selected="false" tabindex="-1" href="../active_workout/code.html" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Workout</span>
+        </a>
+        <a role="tab" id="tab-library" aria-selected="false" tabindex="-1" href="../exercise_library/code.html" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Library</span>
+        </a>
+        <button role="tab" id="tab-progress" aria-selected="true" tabindex="0" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true" style="font-variation-settings: 'FILL' 1;">insights</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Progress</span>
+        </button>
+        <a role="tab" id="tab-profile" aria-selected="false" tabindex="-1" href="../profile/code.html" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+        </a>
+      </div>
+      <div class="mt-2 flex justify-center" aria-hidden="true">
+        <div class="w-32 h-1 rounded-full bg-on-surface/30"></div>
+      </div>
+    </div>
+  </nav>
+
+</body></html>

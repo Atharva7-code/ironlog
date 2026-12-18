@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Exercise Library — IronLog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C6FF3D',
+        'on-primary': '#141F00',
+        'primary-container': '#263500',
+        'on-primary-container': '#D7FF81',
+        'pr-orange': '#FF8A1F',
+        'on-pr-orange': '#1F0D00',
+        'pr-orange-container': '#301400',
+        'on-pr-orange-container': '#FFB783',
+        'surface': '#0D0D0F',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#ADAAAD',
+        'surface-container-low': '#141417',
+        'surface-container': '#1A1A1E',
+        'surface-container-high': '#242429',
+        'outline': '#313032',
+        'outline-variant': '#242429',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#410002',
+        'on-error-container': '#FFB4AB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '25px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-xl': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'metric-md': ['18px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- iOS Status Bar & Collapsing Large Title Header -->
+    <div class="sticky top-0 z-30 bg-surface/95 border-b border-outline-variant/40">
+      <div class="px-gutter-xl pt-gutter-md pb-gutter-sm flex items-center justify-between">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">9:41</span>
+        <div class="w-28 h-7 rounded-full bg-surface-container-low border border-outline flex items-center justify-center gap-gutter-xs px-gutter-sm" aria-hidden="true">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">IRONLOG</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs text-on-surface" aria-hidden="true">
+          <span class="material-symbols-outlined text-title-md">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-title-md">wifi</span>
+          <span class="material-symbols-outlined text-title-md">battery_full</span>
+        </div>
+      </div>
+
+      <header class="px-gutter-lg pt-gutter-xs pb-gutter-md flex items-center justify-between gap-gutter-md">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tracking-tight">Library</h1>
+        <!-- Create custom exercise button -->
+        <button type="button" onclick="openDetail(&#39;Custom Exercise&#39;, &#39;User Defined · Barbell&#39;, &#39;Create your own movement with custom tracking fields (Weight + Reps, BW + Added, or Duration).&#39;, &#39;—&#39;)" class="min-h-[44px] px-gutter-md py-2 rounded-full bg-surface-container-high text-primary font-label inline-flex items-center gap-1.5 transition-transform active:scale-95 hover:bg-outline">
+          <span class="material-symbols-outlined text-title-md">add</span>
+          <span data-design-text-token="label-md" class="text-label-md">Custom</span>
+        </button>
+      </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- Native Search Bar -->
+      <!-- COMPONENT: searchbar-standard -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="w-full relative flex items-center bg-surface-container-high rounded-DEFAULT px-3 min-h-[44px] border border-outline-variant focus-within:border-primary">
+        <button type="submit" aria-label="Submit search" class="text-on-surface-variant flex items-center justify-center mr-2 shrink-0">
+          <span class="material-symbols-outlined text-title-lg">search</span>
+        </button>
+        <input id="library-search" type="search" oninput="filterLibrary()" aria-label="Search exercises" placeholder="Search Squat, Weighted Dip, Cable..." class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+      </form>
+
+      <!-- Discipline Scope Segmented Control -->
+      <!-- COMPONENT: tabs-horizontal -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+        <div role="tablist" aria-label="Discipline scope" class="grid grid-cols-4 gap-1 p-1 rounded-DEFAULT bg-surface-container-high">
+          <button role="tab" aria-selected="true" onclick="setDiscipline(&#39;all&#39;, this)" class="scope-tab min-h-[36px] px-2 py-1.5 rounded-sm bg-surface-container text-on-surface font-label text-label-sm">All</button>
+          <button role="tab" aria-selected="false" onclick="setDiscipline(&#39;powerlifting&#39;, this)" class="scope-tab min-h-[36px] px-2 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Power</button>
+          <button role="tab" aria-selected="false" onclick="setDiscipline(&#39;streetlifting&#39;, this)" class="scope-tab min-h-[36px] px-2 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Street</button>
+          <button role="tab" aria-selected="false" onclick="setDiscipline(&#39;bodybuilding&#39;, this)" class="scope-tab min-h-[36px] px-2 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm">Body</button>
+        </div>
+      </div>
+
+      <!-- Muscle & Equipment Filter Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1" aria-label="Muscle and equipment filters">
+        <button type="button" class="min-h-[36px] px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0">All Muscles</button>
+        <button type="button" class="min-h-[36px] px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0">Quads</button>
+        <button type="button" class="min-h-[36px] px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0">Chest</button>
+        <button type="button" class="min-h-[36px] px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0">Back</button>
+        <button type="button" class="min-h-[36px] px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0">Barbell</button>
+        <button type="button" class="min-h-[36px] px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0">Calisthenics</button>
+      </div>
+
+      <!-- Exercise List -->
+      <section aria-label="Exercises" class="flex flex-col gap-gutter-sm" id="exercise-list">
+
+        <div role="button" tabindex="0" data-discipline="powerlifting" data-name="low bar back squat powerlifting quads barbell" onclick="openDetail(&#39;Low Bar Back Squat&#39;, &#39;Powerlifting · Quads &amp; Glutes · Barbell&#39;, &#39;Set bar across rear delts, brace hard into belt, break at hips and knees together to competition depth.&#39;, &#39;192.5 kg Est 1RM&#39;)" class="exercise-row bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md hover:bg-surface-container-high transition-transform active:scale-[0.98] cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex items-center gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Low Bar Back Squat</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-pr-orange-container text-pr-orange">PR</span>
+            </div>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Powerlifting · Quads · Barbell</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">192.5 kg</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant">chevron_right</span>
+          </div>
+        </div>
+
+        <div role="button" tabindex="0" data-discipline="powerlifting" data-name="competition bench press powerlifting chest barbell" onclick="openDetail(&#39;Competition Bench Press&#39;, &#39;Powerlifting · Chest &amp; Triceps · Barbell&#39;, &#39;Retract scapulae, maintain leg drive, pause cleanly on chest before pressing.&#39;, &#39;132.5 kg Est 1RM&#39;)" class="exercise-row bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md hover:bg-surface-container-high transition-transform active:scale-[0.98] cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Competition Bench Press</h3>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Powerlifting · Chest · Barbell</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">132.5 kg</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant">chevron_right</span>
+          </div>
+        </div>
+
+        <div role="button" tabindex="0" data-discipline="powerlifting" data-name="sumo deadlift powerlifting hamstrings glutes barbell" onclick="openDetail(&#39;Sumo Deadlift&#39;, &#39;Powerlifting · Posterior Chain · Barbell&#39;, &#39;Wedge hips close to the bar, push knees out, pull slack before driving through the floor.&#39;, &#39;235.0 kg Est 1RM&#39;)" class="exercise-row bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md hover:bg-surface-container-high transition-transform active:scale-[0.98] cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sumo Deadlift</h3>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Powerlifting · Glutes &amp; Hams · Barbell</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">235.0 kg</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant">chevron_right</span>
+          </div>
+        </div>
+
+        <div role="button" tabindex="0" data-discipline="streetlifting" data-name="weighted pull-up streetlifting back calisthenics" onclick="openDetail(&#39;Weighted Pull-Up&#39;, &#39;Streetlifting · Lats &amp; Biceps · Dip Belt&#39;, &#39;Full dead-hang start, drive elbows to ribs until chin clears the bar without kipping.&#39;, &#39;+35.0 kg 1RM&#39;)" class="exercise-row bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md hover:bg-surface-container-high transition-transform active:scale-[0.98] cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Weighted Pull-Up</h3>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Streetlifting · Back · Dip Belt</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">+35.0 kg</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant">chevron_right</span>
+          </div>
+        </div>
+
+        <div role="button" tabindex="0" data-discipline="streetlifting" data-name="weighted dip streetlifting chest triceps calisthenics" onclick="openDetail(&#39;Weighted Dip&#39;, &#39;Streetlifting · Chest &amp; Triceps · Dip Belt&#39;, &#39;Descend until shoulder crease is below elbow crease, lock out cleanly at the top.&#39;, &#39;+52.5 kg 1RM&#39;)" class="exercise-row bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md hover:bg-surface-container-high transition-transform active:scale-[0.98] cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex items-center gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Weighted Dip</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-pr-orange-container text-pr-orange">PR</span>
+            </div>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Streetlifting · Chest &amp; Arms · Dip Belt</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">+52.5 kg</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant">chevron_right</span>
+          </div>
+        </div>
+
+        <div role="button" tabindex="0" data-discipline="bodybuilding" data-name="incline dumbbell press bodybuilding chest dumbbell" onclick="openDetail(&#39;Incline Dumbbell Press&#39;, &#39;Bodybuilding · Upper Chest · Dumbbell&#39;, &#39;30-degree bench angle, deep stretch at bottom, controlled 2s eccentric.&#39;, &#39;42.5 kg × 8&#39;)" class="exercise-row bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md hover:bg-surface-container-high transition-transform active:scale-[0.98] cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Incline Dumbbell Press</h3>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Bodybuilding · Chest · Dumbbell</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">42.5 kg × 8</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant">chevron_right</span>
+          </div>
+        </div>
+
+        <div role="button" tabindex="0" data-discipline="bodybuilding" data-name="cable lateral raise bodybuilding shoulders cable" onclick="openDetail(&#39;Cable Lateral Raise&#39;, &#39;Bodybuilding · Side Delts · Cable&#39;, &#39;Set pulley at wrist height, sweep out in scapular plane with constant tension.&#39;, &#39;12.5 kg × 15&#39;)" class="exercise-row bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex items-center justify-between gap-gutter-md hover:bg-surface-container-high transition-transform active:scale-[0.98] cursor-pointer">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cable Lateral Raise</h3>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Bodybuilding · Shoulders · Cable</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">12.5 kg × 15</span>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant">chevron_right</span>
+          </div>
+        </div>
+
+      </section>
+
+    <!-- Design System Reference -->
+    <section class="bg-surface-container-low rounded-lg p-gutter-xl border border-outline-variant flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Design System</h3>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Read-only</span>
+      </header>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Colors, typography, layout, components, and voice for IronLog — dark-mode-first iOS strength training aesthetic.</p>
+      <a href="../ironlog_design_system.md" class="min-h-[44px] px-4 py-2 rounded-DEFAULT bg-surface-container-high text-on-surface font-label text-label-md hover:bg-outline transition-transform active:scale-95">
+        Open design system
+      </a>
+    </section>
+
+    </main>
+
+    <!-- Exercise Detail Bottom Sheet -->
+    <div id="detail-backdrop" hidden onclick="closeDetail()" class="fixed inset-0 z-50 bg-surface/80"></div>
+    <section id="detail-sheet" hidden aria-label="Exercise detail" class="fixed bottom-0 left-0 right-0 z-50 max-w-md mx-auto bg-surface-container rounded-t-xl border-t border-outline p-gutter-lg pb-8 flex flex-col gap-gutter-md">
+      <div class="flex justify-center" aria-hidden="true">
+        <div class="w-10 h-1 rounded-full bg-outline"></div>
+      </div>
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="detail-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Low Bar Back Squat</h2>
+          <span id="detail-meta" data-design-text-token="label-md" class="font-label text-label-md text-primary">Powerlifting · Quads &amp; Glutes · Barbell</span>
+        </div>
+        <button type="button" onclick="closeDetail()" class="min-h-[44px] px-4 rounded-full bg-surface-container-high text-on-surface font-label text-label-md">Close</button>
+      </div>
+
+      <!-- Muscle Diagram & Personal History Chart -->
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div class="bg-surface-container-low rounded-md p-gutter-md border border-outline-variant flex flex-col items-center justify-center gap-gutter-xs">
+          <svg viewBox="0 0 80 96" class="w-16 h-20" aria-label="Primary muscle diagram">
+            <circle cx="40" cy="14" r="7" fill="#313032"></circle>
+            <rect x="28" y="24" width="24" height="28" rx="6" fill="#313032"></rect>
+            <rect x="28" y="54" width="10" height="32" rx="4" fill="#C6FF3D"></rect>
+            <rect x="42" y="54" width="10" height="32" rx="4" fill="#C6FF3D"></rect>
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Primary Target</span>
+        </div>
+        <div class="bg-surface-container-low rounded-md p-gutter-md border border-outline-variant flex flex-col justify-between gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Personal History</span>
+          <svg viewBox="0 0 120 48" class="w-full h-12" aria-label="Strength trend chart">
+            <polyline fill="none" stroke="#C6FF3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="6,40 34,34 62,28 90,18 114,8"></polyline>
+            <circle cx="114" cy="8" r="4" fill="#FF8A1F"></circle>
+          </svg>
+          <span id="detail-pr" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">192.5 kg Est 1RM</span>
+        </div>
+      </div>
+
+      <div class="bg-surface-container-low rounded-md p-gutter-md border border-outline-variant flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Form Tips</span>
+        <p id="detail-tips" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Set bar across rear delts, brace hard into belt, break at hips and knees together to competition depth.</p>
+      </div>
+    </section>
+
+    <!-- Native iOS 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto">
+      <!-- COMPONENT: tabs-with-icon -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full bg-surface-container-low/95 border-t border-outline-variant px-2 pt-2 pb-4">
+        <div role="tablist" aria-label="Primary navigation" class="grid grid-cols-5 items-center">
+          <a role="tab" id="tab-home" aria-selected="false" tabindex="-1" href="../today_home_dashboard/code.html" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+          <a role="tab" id="tab-workout" aria-selected="false" tabindex="-1" href="../active_workout/code.html" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Workout</span>
+          </a>
+          <button role="tab" id="tab-library" aria-selected="true" tabindex="0" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">menu_book</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Library</span>
+          </button>
+          <a role="tab" id="tab-progress" aria-selected="false" tabindex="-1" href="../progress/code.html" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Progress</span>
+          </a>
+          <a role="tab" id="tab-profile" aria-selected="false" tabindex="-1" href="../profile/code.html" class="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+          </a>
+        </div>
+        <div class="mt-2 flex justify-center" aria-hidden="true">
+          <div class="w-32 h-1 rounded-full bg-on-surface/30"></div>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    let currentDiscipline = 'all';
+
+    function setDiscipline(d, btn) {
+      currentDiscipline = d;
+      document.querySelectorAll('.scope-tab').forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.remove('bg-surface-container', 'text-on-surface');
+        t.classList.add('text-on-surface-variant');
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.classList.add('bg-surface-container', 'text-on-surface');
+      btn.classList.remove('text-on-surface-variant');
+      filterLibrary();
+    }
+
+    function filterLibrary() {
+      const q = (document.getElementById('library-search').value || '').toLowerCase().trim();
+      document.querySelectorAll('.exercise-row').forEach(row => {
+        const matchD = currentDiscipline === 'all' || row.dataset.discipline === currentDiscipline;
+        const matchQ = !q || row.dataset.name.includes(q);
+        row.hidden = !(matchD && matchQ);
+      });
+    }
+
+    function openDetail(title, meta, tips, pr) {
+      document.getElementById('detail-title').textContent = title;
+      document.getElementById('detail-meta').textContent = meta;
+      document.getElementById('detail-tips').textContent = tips;
+      document.getElementById('detail-pr').textContent = pr;
+      document.getElementById('detail-backdrop').hidden = false;
+      document.getElementById('detail-sheet').hidden = false;
+    }
+
+    function closeDetail() {
+      document.getElementById('detail-backdrop').hidden = true;
+      document.getElementById('detail-sheet').hidden = true;
+    }
+  </script>
+
+
+</body></html>
